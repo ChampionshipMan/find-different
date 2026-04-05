@@ -366,9 +366,16 @@ def compare_docs(file1: str, file2: str, output: str):
 
 
 def main():
+    if len(sys.argv) < 2:
+        # 无参数时启动 GUI
+        from gui import App
+        app = App()
+        app.mainloop()
+        return
+
     if len(sys.argv) < 3:
         print("用法: uv run main.py <基准文档.docx> <对比文档.docx> [输出文件.docx]")
-        print("示例: uv run main.py 合同v1.docx 合同v2.docx 对比结果.docx")
+        print("  或: uv run main.py  (无参数启动图形界面)")
         sys.exit(1)
 
     file1 = sys.argv[1]
